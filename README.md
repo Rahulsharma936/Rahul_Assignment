@@ -1,16 +1,45 @@
-# React + Vite
+React CRM Dashboard
+This is a dashboard I built using React. The main goal was to let users from different companies log in to the same app, while keeping their data completely separate.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. How I organized the code
+I tried to keep the folder structure clean so it’s easy to navigate:
 
-Currently, two official plugins are available:
+src/components: All the reusable parts like buttons, tables, and the layout.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+src/pages: The actual screens you see (Dashboard, Login, etc).
 
-## React Compiler
+src/context: This is where I manage the "global" stuff—like who is logged in and the app's data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+src/App.jsx: Handles the routing (moving between pages).
 
-## Expanding the ESLint configuration
+2. Handling Multiple Users (The Logic)
+The biggest challenge was making sure "Company A" never sees "Company B's" data.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Instead of building a complex backend for this assignment, I handled it with simple logic:
+
+Login: When a user logs in, the app remembers their tenantId (basically their company ID).
+
+Filtering: Before showing any lists (like Leads or Logs), the app runs a quick filter. It compares the data's ID with the user's ID. If they don't match, the data is hidden.
+
+3. Making it Fast
+To make sure the app feels snappy, I added a few improvements:
+
+Lazy Loading: I set it up so the app doesn't try to load every single page at once. It only loads the code for the page you are currently looking at. This makes the initial load much faster.
+
+Context API: I used React Context to handle state. This helps avoid passing data down through too many layers of components manually.
+
+4. How to Run It
+If you want to test it out on your machine:
+
+Install the packages:
+
+Bash
+npm install
+Run the local server:
+
+Bash
+npm run dev
+Build for production:
+
+Bash
+npm run build
